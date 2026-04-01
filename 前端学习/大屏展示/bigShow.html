@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理系统驾驶舱大屏</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- ECharts -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E40AF',
+            secondary: '#3B82F6',
+            accent: '#10B981',
+            warning: '#F59E0B',
+            danger: '#EF4444',
+            dark: '#1F2937',
+            light: '#F3F4F6'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-sans">
+  <!-- 头部区域 -->
+  <header class="bg-primary text-white shadow-md">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <i class="fa fa-line-chart text-2xl"></i>
+        <h1 class="text-xl font-bold">管理系统驾驶舱</h1>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="text-sm">
+          <span id="current-date"></span>
+        </div>
+        <div class="text-sm">
+          <span id="current-time"></span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="text-sm">管理员</span>
+          <i class="fa fa-user-circle text-lg"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-col md:flex-row">
+    <!-- 侧边栏 -->
+    <aside class="bg-dark text-white w-full md:w-64 min-h-screen p-4">
+      <nav class="space-y-2">
+        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg bg-primary bg-opacity-20 text-secondary">
+          <i class="fa fa-dashboard"></i>
+          <span>仪表盘</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-all-300">
+          <i class="fa fa-bar-chart"></i>
+          <span>数据报表</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-all-300">
+          <i class="fa fa-users"></i>
+          <span>用户管理</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-all-300">
+          <i class="fa fa-cogs"></i>
+          <span>系统设置</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-all-300">
+          <i class="fa fa-bell"></i>
+          <span>通知中心</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-all-300">
+          <i class="fa fa-question-circle"></i>
+          <span>帮助中心</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- 主要内容区域 -->
+    <main class="flex-1 p-4">
+      <!-- 页面标题 -->
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-dark">数据概览</h2>
+        <p class="text-gray-600">实时监控系统运行状态和关键指标</p>
+      </div>
+
+      <!-- 关键指标卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <!-- 总用户数 -->
+        <div class="bg-white rounded-lg p-4 card-shadow">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-gray-600 text-sm">总用户数</h3>
+            <span class="bg-blue-100 text-primary px-2 py-1 rounded text-xs">+12%</span>
+          </div>
+          <div class="flex items-end space-x-2">
+            <span class="text-3xl font-bold text-dark" id="total-users">12,345</span>
+            <span class="text-gray-500 text-sm">人</span>
+          </div>
+          <div class="mt-2 text-xs text-gray-500">
+            <i class="fa fa-arrow-up text-accent"></i> 较上月增长 12%
+          </div>
+        </div>
+
+        <!-- 活跃用户 -->
+        <div class="bg-white rounded-lg p-4 card-shadow">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-gray-600 text-sm">活跃用户</h3>
+            <span class="bg-green-100 text-accent px-2 py-1 rounded text-xs">+8%</span>
+          </div>
+          <div class="flex items-end space-x-2">
+            <span class="text-3xl font-bold text-dark" id="active-users">8,765</span>
+            <span class="text-gray-500 text-sm">人</span>
+          </div>
+          <div class="mt-2 text-xs text-gray-500">
+            <i class="fa fa-arrow-up text-accent"></i> 较上月增长 8%
+          </div>
+        </div>
+
+        <!-- 系统收入 -->
+        <div class="bg-white rounded-lg p-4 card-shadow">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-gray-600 text-sm">系统收入</h3>
+            <span class="bg-yellow-100 text-warning px-2 py-1 rounded text-xs">+5%</span>
+          </div>
+          <div class="flex items-end space-x-2">
+            <span class="text-3xl font-bold text-dark" id="system-revenue">¥234,567</span>
+            <span class="text-gray-500 text-sm">元</span>
+          </div>
+          <div class="mt-2 text-xs text-gray-500">
+            <i class="fa fa-arrow-up text-accent"></i> 较上月增长 5%
+          </div>
+        </div>
+
+        <!-- 系统状态 -->
+        <div class="bg-white rounded-lg p-4 card-shadow">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-gray-600 text-sm">系统状态</h3>
+            <span class="bg-green-100 text-accent px-2 py-1 rounded text-xs">正常</span>
+          </div>
+          <div class="flex items-end space-x-2">
+            <span class="text-3xl font-bold text-accent" id="system-status">100%</span>
+            <span class="text-gray-500 text-sm">可用</span>
+          </div>
+          <div class="mt-2 text-xs text-gray-500">
+            <i class="fa fa-check-circle text-accent"></i> 系统运行正常
+          </div>
+        </div>
+      </div>
+
+      <!-- 图表区域 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- 用户增长趋势 -->
+        <div class="bg-white rounded-lg p-4 card-shadow">
+          <h3 class="text-lg font-semibold text-dark mb-4">用户增长趋势</h3>
+          <div id="user-growth-chart" class="w-full h-80"></div>
+        </div>
+
+        <!-- 收入分布 -->
+        <div class="bg-white rounded-lg p-4 card-shadow">
+          <h3 class="text-lg font-semibold text-dark mb-4">收入分布</h3>
+          <div id="revenue-distribution-chart" class="w-full h-80"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- 系统性能 -->
+        <div class="bg-white rounded-lg p-4 card-shadow">
+          <h3 class="text-lg font-semibold text-dark mb-4">系统性能</h3>
+          <div id="system-performance-chart" class="w-full h-80"></div>
+        </div>
+
+        <!-- 用户地域分布 -->
+        <div class="bg-white rounded-lg p-4 card-shadow">
+          <h3 class="text-lg font-semibold text-dark mb-4">用户地域分布</h3>
+          <div id="user-region-chart" class="w-full h-80"></div>
+        </div>
+      </div>
+
+      <!-- 最近活动 -->
+      <div class="bg-white rounded-lg p-4 card-shadow">
+        <h3 class="text-lg font-semibold text-dark mb-4">最近活动</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  时间
+                </th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  类型
+                </th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  描述
+                </th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  状态
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200" id="recent-activities">
+              <!-- 动态生成的活动记录 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 日期和时间更新
+    function updateDateTime() {
+      const now = new Date();
+      const dateOptions = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+      const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+
+      document.getElementById('current-date').textContent = now.toLocaleDateString('zh-CN', dateOptions);
+      document.getElementById('current-time').textContent = now.toLocaleTimeString('zh-CN', timeOptions);
+    }
+
+    // 初始化图表
+    function initCharts() {
+      // 用户增长趋势图
+      const userGrowthChart = echarts.init(document.getElementById('user-growth-chart'));
+      userGrowthChart.setOption({
+        tooltip: {
+          trigger: 'axis'
+        },
+        grid: {
+          left: '3%',
+          right: '4%',
+          bottom: '3%',
+          containLabel: true
+        },
+        xAxis: {
+          type: 'category',
+          boundaryGap: false,
+          data: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
+        },
+        yAxis: {
+          type: 'value'
+        },
+        series: [{
+          name: '用户数',
+          type: 'line',
+          stack: 'Total',
+          data: [1200, 1900, 3000, 5000, 6000, 8000, 9000, 10000, 11000, 11500, 12000, 12345],
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: 'rgba(59, 130, 246, 0.5)' },
+              { offset: 1, color: 'rgba(59, 130, 246, 0.1)' }
+            ])
+          },
+          lineStyle: {
+            color: '#3B82F6'
+          },
+          itemStyle: {
+            color: '#3B82F6'
+          }
+        }]
+      });
+
+      // 收入分布图
+      const revenueDistributionChart = echarts.init(document.getElementById('revenue-distribution-chart'));
+      revenueDistributionChart.setOption({
+        tooltip: {
+          trigger: 'item'
+        },
+        legend: {
+          orient: 'vertical',
+          left: 'left'
+        },
+        series: [{
+          name: '收入来源',
+          type: 'pie',
+          radius: '60%',
+          data: [
+            { value: 100000, name: '产品销售' },
+            { value: 80000, name: '服务费用' },
+            { value: 30000, name: '广告收入' },
+            { value: 24567, name: '其他' }
+          ],
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 10,
+              shadowOffsetX: 0,
+              shadowColor: 'rgba(0, 0, 0, 0.5)'
+            }
+          },
+          itemStyle: {
+            borderRadius: 10,
+            borderColor: '#fff',
+            borderWidth: 2
+          }
+        }]
+      });
+
+      // 系统性能图
+      const systemPerformanceChart = echarts.init(document.getElementById('system-performance-chart'));
+      systemPerformanceChart.setOption({
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: {
+            type: 'cross',
+            label: {
+              backgroundColor: '#6a7985'
+            }
+          }
+        },
+        legend: {
+          data: ['CPU使用率', '内存使用率', '磁盘使用率']
+        },
+        grid: {
+          left: '3%',
+          right: '4%',
+          bottom: '3%',
+          containLabel: true
+        },
+        xAxis: {
+          type: 'category',
+          boundaryGap: false,
+          data: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00']
+        },
+        yAxis: {
+          type: 'value',
+          max: 100
+        },
+        series: [
+          {
+            name: 'CPU使用率',
+            type: 'line',
+            stack: 'Total',
+            data: [30, 40, 60, 70, 50, 40, 35],
+            lineStyle: {
+              color: '#EF4444'
+            },
+            itemStyle: {
+              color: '#EF4444'
+            }
+          },
+          {
+            name: '内存使用率',
+            type: 'line',
+            stack: 'Total',
+            data: [40, 50, 65, 75, 60, 50, 45],
+            lineStyle: {
+              color: '#F59E0B'
+            },
+            itemStyle: {
+              color: '#F59E0B'
+            }
+          },
+          {
+            name: '磁盘使用率',
+            type: 'line',
+            stack: 'Total',
+            data: [20, 25, 30, 35, 40, 45, 50],
+            lineStyle: {
+              color: '#10B981'
+            },
+            itemStyle: {
+              color: '#10B981'
+            }
+          }
+        ]
+      });
+
+      // 用户地域分布图
+      const userRegionChart = echarts.init(document.getElementById('user-region-chart'));
+      userRegionChart.setOption({
+        tooltip: {
+          trigger: 'item'
+        },
+        legend: {
+          orient: 'vertical',
+          left: 'left'
+        },
+        series: [{
+          name: '用户分布',
+          type: 'pie',
+          radius: '60%',
+          data: [
+            { value: 3000, name: '北京' },
+            { value: 2500, name: '上海' },
+            { value: 2000, name: '广州' },
+            { value: 1800, name: '深圳' },
+            { value: 3045, name: '其他' }
+          ],
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 10,
+              shadowOffsetX: 0,
+              shadowColor: 'rgba(0, 0, 0, 0.5)'
+            }
+          },
+          itemStyle: {
+            borderRadius: 10,
+            borderColor: '#fff',
+            borderWidth: 2
+          }
+        }]
+      });
+
+      // 响应式调整
+      window.addEventListener('resize', function () {
+        userGrowthChart.resize();
+        revenueDistributionChart.resize();
+        systemPerformanceChart.resize();
+        userRegionChart.resize();
+      });
+    }
+
+    // 生成最近活动数据
+    function generateRecentActivities() {
+      const activities = [
+        { time: '2024-01-15 10:30', type: '用户登录', description: '管理员登录系统', status: 'success' },
+        { time: '2024-01-15 09:45', type: '数据更新', description: '系统数据自动更新', status: 'success' },
+        { time: '2024-01-15 08:20', type: '系统预警', description: '服务器负载过高', status: 'warning' },
+        { time: '2024-01-14 16:40', type: '用户操作', description: '新增用户 10 人', status: 'success' },
+        { time: '2024-01-14 14:25', type: '系统维护', description: '数据库备份完成', status: 'success' }
+      ];
+
+      const activitiesContainer = document.getElementById('recent-activities');
+      activitiesContainer.innerHTML = '';
+
+      activities.forEach(activity => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${activity.time}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${activity.type}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${activity.description}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-${activity.status === 'success' ? 'green' : 'yellow'}-100 text-${activity.status === 'success' ? 'green' : 'yellow'}-800">
+                            ${activity.status === 'success' ? '成功' : '警告'}
+                        </span>
+                    </td>
+                `;
+        activitiesContainer.appendChild(row);
+      });
+    }
+
+    // 数字动画效果
+    function animateNumbers() {
+      const elements = [
+        { id: 'total-users', target: 12345 },
+        { id: 'active-users', target: 8765 },
+        { id: 'system-revenue', target: 234567 }
+      ];
+
+      elements.forEach(element => {
+        const el = document.getElementById(element.id);
+        let current = 0;
+        const increment = element.target / 100;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= element.target) {
+            current = element.target;
+            clearInterval(timer);
+          }
+          if (element.id === 'system-revenue') {
+            el.textContent = '¥' + Math.floor(current).toLocaleString();
+          } else {
+            el.textContent = Math.floor(current).toLocaleString();
+          }
+        }, 20);
+      });
+    }
+
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function () {
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
+      initCharts();
+      generateRecentActivities();
+      animateNumbers();
+    });
+  </script>
+</body>
+
+</html>

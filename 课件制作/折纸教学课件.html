@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魔法折纸城堡 - 一年级劳综课</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'ZCOOL KuaiLe', 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 50%, #fd79a8 100%);
+            min-height: 100vh;
+            color: #2d3436;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 云朵装饰 */
+        .cloud {
+            position: fixed;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.8;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .cloud::before {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 10%;
+            left: -100px;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud2 {
+            width: 80px;
+            height: 35px;
+            top: 20%;
+            right: -80px;
+            animation-delay: -5s;
+        }
+
+        .cloud2::before {
+            width: 60px;
+            height: 40px;
+            top: -20px;
+            right: 15px;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(0);
+            }
+
+            25% {
+                transform: translateX(20px) translateY(-10px);
+            }
+
+            50% {
+                transform: translateX(0) translateY(0);
+            }
+
+            75% {
+                transform: translateX(-20px) translateY(10px);
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 城堡风格标题 */
+        header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            box-shadow:
+                0 10px 30px rgba(196, 69, 105, 0.4),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🏰';
+            position: absolute;
+            font-size: 60px;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+            animation: bounce 2s infinite;
+        }
+
+        header::after {
+            content: '🌟';
+            position: absolute;
+            font-size: 50px;
+            top: 15px;
+            right: 25px;
+            opacity: 0.5;
+            animation: twinkle 1.5s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            opacity: 0.95;
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+
+        /* 魔法卡片 */
+        .magic-card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 25px;
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.1),
+                0 2px 0 rgba(255, 255, 255, 0.8) inset;
+            position: relative;
+            border: 3px solid #ffeaa7;
+        }
+
+        .magic-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 30px;
+            width: 60px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #e84393;
+            margin-bottom: 20px;
+            font-size: 2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '✨';
+        }
+
+        h3 {
+            color: #6c5ce7;
+            margin: 20px 0 15px 0;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #2d3436;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        li::before {
+            content: '🦄';
+            position: absolute;
+            left: 0;
+        }
+
+        /* 视频容器 */
+        .video-container {
+            background: linear-gradient(135deg, #dfe6e9 0%, #b2bec3 100%);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .video-title {
+            background: linear-gradient(135deg, #fdcb6e, #e17055);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            box-shadow: 0 4px 15px rgba(225, 112, 85, 0.4);
+        }
+
+        video {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            background: #000;
+        }
+
+        /* 材料清单 */
+        .materials-box {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.3);
+        }
+
+        .materials-box h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .materials-box h3::before {
+            content: '🎒';
+        }
+
+        .materials-box li::before {
+            content: '📦';
+        }
+
+        /* 小贴士 */
+        .tips-box {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 184, 148, 0.3);
+        }
+
+        .tips-box h3 {
+            color: white;
+        }
+
+        .tips-box h3::before {
+            content: '💡';
+        }
+
+        .tips-box li::before {
+            content: '⭐';
+        }
+
+        /* 角色卡片 */
+        .character-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            border: 3px dashed #e17055;
+            position: relative;
+        }
+
+        .character-card::after {
+            content: '🎀';
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-size: 30px;
+        }
+
+        .character-name {
+            background: #e84393;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        /* 底部 */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+            color: white;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '🌈';
+            font-size: 40px;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 装饰元素 */
+        .decoration {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star1 {
+            top: 15%;
+            left: 5%;
+            animation: twinkle 2s infinite;
+        }
+
+        .star2 {
+            top: 40%;
+            right: 8%;
+            animation: twinkle 2.5s infinite 0.5s;
+        }
+
+        .star3 {
+            top: 70%;
+            left: 3%;
+            animation: twinkle 3s infinite 1s;
+        }
+
+        .heart {
+            bottom: 20%;
+            right: 5%;
+            animation: bounce 2s infinite;
+        }
+
+        /* 欢迎语 */
+        .welcome-text {
+            font-size: 1.3em;
+            color: #6c5ce7;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 2px dashed #a29bfe;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 装饰元素 -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="decoration star1">⭐</div>
+    <div class="decoration star2">✨</div>
+    <div class="decoration star3">🌟</div>
+    <div class="decoration heart">💖</div>
+
+    <div class="container">
+        <header>
+            <h1>魔法折纸城堡</h1>
+            <p class="subtitle">一年级劳综课 · 童话折纸之旅</p>
+        </header>
+
+        <div class="welcome-text">
+            🎉 欢迎来到魔法折纸城堡！今天我们要和可爱的折纸小动物们一起玩耍哦！ 🎉
+        </div>
+
+        <div class="magic-card">
+            <h2>今天的魔法任务</h2>
+            <p>亲爱的小朋友们，在这个神奇的城堡里，我们将学会用彩纸变出三个可爱的朋友：</p>
+            <ul>
+                <li>一匹快乐的小马 🐴</li>
+                <li>一只活泼的小兔子 🐰</li>
+                <li>一个美丽的花篮 🌸</li>
+            </ul>
+        </div>
+
+        <div class="materials-box">
+            <h3>魔法材料包</h3>
+            <ul>
+                <li>彩色正方形魔法纸（各种颜色）</li>
+                <li>一张干净的魔法工作台</li>
+                <li>满满的耐心和创造力 ✨</li>
+                <li>一颗快乐的心 💕</li>
+            </ul>
+        </div>
+
+        <!-- 小马 -->
+        <div class="character-card">
+            <div class="character-name">🐴 第一位朋友：快乐的小马</div>
+            <p>小马在草原上奔跑，它想要和你成为好朋友！跟着视频一起学习吧~</p>
+            <div class="video-container">
+                <div class="video-title">📹 小马诞生记</div>
+                <video src="./video/折小马.mp4" controls width="100%"
+                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23ffeaa7' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%23e84393' font-size='60'%3E🐴%3C/text%3E%3C/svg%3E">
+                    您的浏览器不支持视频播放
+                </video>
+            </div>
+        </div>
+
+        <!-- 小兔子 -->
+        <div class="character-card">
+            <div class="character-name">🐰 第二位朋友：活泼的小兔子</div>
+            <p>小兔子在森林里蹦蹦跳跳，它最喜欢吃胡萝卜啦！让我们一起来折一只吧~</p>
+            <div class="video-container">
+                <div class="video-title">📹 小兔子变变变</div>
+                <video src="./video/折小兔子.mp4" controls width="100%"
+                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23fab1a0' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%23e84393' font-size='60'%3E🐰%3C/text%3E%3C/svg%3E">
+                    您的浏览器不支持视频播放
+                </video>
+            </div>
+        </div>
+
+        <!-- 花篮 -->
+        <div class="character-card">
+            <div class="character-name">🌸 第三位朋友：美丽的花篮</div>
+            <p>花篮里装满了鲜花，它可以装下你所有的小秘密哦！</p>
+            <div class="video-container">
+                <div class="video-title">📹 花篮魔法秀</div>
+                <video src="./video/折小篮子.mp4" controls width="100%"
+                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23fd79a8' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='60'%3E🌸%3C/text%3E%3C/svg%3E">
+                    您的浏览器不支持视频播放
+                </video>
+            </div>
+        </div>
+
+        <div class="tips-box">
+            <h3>魔法小贴士</h3>
+            <ul>
+                <li>折纸时要像小精灵一样轻轻柔柔的 ✨</li>
+                <li>折痕要像彩虹一样清晰漂亮 🌈</li>
+                <li>如果折错了，就像蝴蝶一样重新飞一次 🦋</li>
+                <li>和好朋友一起比赛，看谁的折纸最可爱 🎀</li>
+                <li>完成的作品可以送给爸爸妈妈当礼物哦 🎁</li>
+            </ul>
+        </div>
+
+        <div class="magic-card">
+            <h2>恭喜你！</h2>
+            <p style="text-align: center; font-size: 1.4em;">
+                你已经完成了今天的魔法任务！<br>
+                你现在是折纸城堡的小魔法师啦！ 🧙‍♀️✨<br><br>
+                <span style="font-size: 2em;">🎊 🌟 🎊</span>
+            </p>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.3em; margin-bottom: 10px;">🏰 魔法折纸城堡 🏰</p>
+            <p>一年级劳综课 · 愿你的每一天都充满魔法</p>
+            <p style="margin-top: 15px; font-size: 1.5em;">🦄 💕 🌈 ⭐ 🎀</p>
+        </footer>
+    </div>
+
+    <script>
+        // 视频互斥播放功能
+        const videos = document.querySelectorAll('video');
+
+        videos.forEach(video => {
+            video.addEventListener('play', function () {
+                // 当当前视频开始播放时，暂停其他所有视频
+                videos.forEach(otherVideo => {
+                    if (otherVideo !== video) {
+                        otherVideo.pause();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
